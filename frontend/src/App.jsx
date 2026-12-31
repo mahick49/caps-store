@@ -84,6 +84,8 @@ export default function App() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(false);
+  const [cart, setCart] = useState([]);
+
 
   const notify = (msg) => {
     setToast(msg);
@@ -189,6 +191,56 @@ export default function App() {
     await loadData();
   };
 
+  const addToCart = (cap) => {
+    if (cap.stock <= 0) {
+      notify('Producto agotado');
+      return;
+    }
+
+    setCart((previous) => {
+      const existing = previous.find((item) => item.id === cap.id);
+
+      if (existing) {
+        if (existing.quantity >= cap.stock) {
+          notify('No hay más unidades disponibles');
+          return previous;
+        }
+
+        return previous.map((item) =>
+          item.id === cap.id
+            ? { ...item, quantity: item.quantity + 1, stock: cap.stock }
+            : item
+        );
+      }
+
+      return [...previous, { ...cap, quantity: 1 }];
+    });
+
+    notify('Producto agregado al carrito');
+  };
+
+  const changeCartQuantity = (id, quantity) => {
+    setCart((previous) =>
+      previous
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: Math.min(item.stock, quantity) }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
+
+  const removeFromCart = (id) => {
+    setCart((previous) => previous.filter((item) => item.id !== id));
+  };
+
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  const cartTotal = cart.reduce(
+    (total, item) => total + Number(item.price) * item.quantity,
+    0
+  );
+
   const navBtn = (active) => ({
     padding: '10px 16px',
     borderRadius: 10,
@@ -206,7 +258,10 @@ export default function App() {
           <h1 style={{ margin: 0, fontSize: 24, letterSpacing: 0.4 }}>CAPS STORE</h1>
           <nav style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button style={navBtn(view === 'dashboard')} onClick={() => setView('dashboard')}>Inicio</button>
-            <button style={navBtn(view === 'catalog')} onClick={() => setView('catalog')}>CatÃ¡logo</button>
+            <button style={navBtn(view === 'catalog')} onClick={() => setView('catalog')}>Catálogo</button>
+            <button style={navBtn(view === 'cart')} onClick={() => setView('cart')}>
+              🛒 Carrito ({cartCount})
+            </button>
             <button style={navBtn(view === 'form')} onClick={() => { setForm(emptyForm); setView('form'); }}>+ Nueva Gorra</button>
           </nav>
         </div>
@@ -344,6 +399,13 @@ export default function App() {
                       <div style={{ fontSize: 22, fontWeight: 800, color: '#f8fafc', marginTop: 4 }}>{formatCOP(cap.price)}</div>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
                         <button style={navBtn(true)} onClick={() => { setSelected(cap); setView('detail'); }}>Ver detalle</button>
+                        <button
+                          style={navBtn(false)}
+                          disabled={cap.stock <= 0}
+                          onClick={() => addToCart(cap)}
+                        >
+                          + Agregar al carrito
+                        </button>
                         <button style={navBtn(false)} onClick={() => { setForm({ ...cap, image_url: getCapImage(cap) }); setView('form'); }}>Editar</button>
                         <button style={{ ...navBtn(false), borderColor: '#7f1d1d', color: '#fca5a5' }} onClick={() => deleteCap(cap.id)}>Borrar</button>
                       </div>
@@ -403,4 +465,7 @@ export default function App() {
     </div>
   );
 }
+
+
+
 
