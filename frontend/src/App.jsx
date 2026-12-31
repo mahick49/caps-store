@@ -417,6 +417,45 @@ export default function App() {
           </section>
         )}
 
+{view === 'cart' && (
+          <section style={{ background: '#1b1a18', border: '1px solid #292723', borderRadius: 18, padding: 24 }}>
+            <h2>Mi carrito de compras</h2>
+
+            {cart.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: 30 }}>
+                <h3>Tu carrito está vacío</h3>
+                <button style={navBtn(true)} onClick={() => setView('catalog')}>
+                  Ir al catálogo
+                </button>
+              </div>
+            ) : (
+              <>
+                <div style={{ display: 'grid', gap: 14 }}>
+                  {cart.map((item) => (
+                    <article key={item.id} style={{ display: 'grid', gridTemplateColumns: '100px 1fr', gap: 16, padding: 14, border: '1px solid #49443b', borderRadius: 14 }}>
+                      <img src={getCapImage(item)} alt={item.name} style={{ width: 100, height: 100, objectFit: 'cover', borderRadius: 10 }} />
+                      <div>
+                        <h3>{item.name}</h3>
+                        <p>{formatCOP(item.price)}</p>
+                        <button style={navBtn(false)} onClick={() => changeCartQuantity(item.id, item.quantity - 1)}>−</button>
+                        <strong style={{ margin: '0 12px' }}>{item.quantity}</strong>
+                        <button style={navBtn(false)} disabled={item.quantity >= item.stock} onClick={() => changeCartQuantity(item.id, item.quantity + 1)}>+</button>
+                        <button style={navBtn(false)} onClick={() => removeFromCart(item.id)}>Eliminar</button>
+                        <p>Subtotal: {formatCOP(Number(item.price) * item.quantity)}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <h2>Total: {formatCOP(cartTotal)}</h2>
+                <p>Unidades: {cartCount}</p>
+                <button style={navBtn(false)} onClick={() => setView('catalog')}>Seguir comprando</button>
+                <button style={navBtn(false)} onClick={() => setCart([])}>Vaciar carrito</button>
+              </>
+            )}
+          </section>
+        )}
+
         {view === 'form' && (
           <section style={{ maxWidth: 560, background: '#1b1a18', border: '1px solid #292723', borderRadius: 18, padding: 24 }}>
             <button style={{ ...navBtn(false), marginBottom: 14 }} onClick={() => setView('catalog')}>â† Volver al catÃ¡logo</button>
@@ -465,6 +504,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
