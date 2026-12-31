@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Caps Store CUN API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "GET Categories", "request": { "method": "GET", "url": "http://localhost:4000/api/categories" } },
+    { "name": "GET Caps", "request": { "method": "GET", "url": "http://localhost:4000/api/caps" } },
+    { "name": "GET Cap by ID", "request": { "method": "GET", "url": "http://localhost:4000/api/caps/1" } },
+    {
+      "name": "POST Cap (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"category_id\":1,\"name\":\"LA Dodgers Cap\",\"brand\":\"New Era\",\"price\":130000,\"stock\":5,\"color\":\"Azul\",\"description\":\"Edición clásica\"}" },
+        "url": "http://localhost:4000/api/caps"
+      }
+    },
+    {
+      "name": "PUT Cap (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"category_id\":1,\"name\":\"LA Dodgers Cap\",\"brand\":\"New Era\",\"price\":135000,\"stock\":4,\"color\":\"Azul\",\"description\":\"Actualizada\"}" },
+        "url": "http://localhost:4000/api/caps/3"
+      }
+    },
+    { "name": "DELETE Cap", "request": { "method": "DELETE", "url": "http://localhost:4000/api/caps/3" } },
+    { "name": "GET Cap Not Found (404)", "request": { "method": "GET", "url": "http://localhost:4000/api/caps/99999" } }
+  ]
+}
