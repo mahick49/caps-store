@@ -262,7 +262,6 @@ export default function App() {
             <button style={navBtn(view === 'cart')} onClick={() => setView('cart')}>
               🛒 Carrito ({cartCount})
             </button>
-            <button style={navBtn(view === 'form')} onClick={() => { setForm(emptyForm); setView('form'); }}>+ Nueva Gorra</button>
           </nav>
         </div>
       </header>
@@ -504,6 +503,8 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
 
