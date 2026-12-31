@@ -30,25 +30,32 @@ const makeArt = (bg, accent, label, kind = 'cap') => {
 };
 
 const CATALOG_MEDIA = {
-  'gorra plana': { label: 'GORRA PLANA', img: makeArt('#292723', '#d6c2a1', 'GORRA PLANA', 'cap') },
-  'gorra clÃ¡sica': { label: 'GORRA CLÃSICA', img: makeArt('#3f3a36', '#f59e0b', 'GORRA CLÃSICA', 'cap') },
+  'gorra plana': { label: 'SNAPBACK', img: makeArt('#292723', '#d6c2a1', 'SNAPBACK', 'cap') },
+  'snapback': { label: 'SNAPBACK', img: makeArt('#292723', '#d6c2a1', 'SNAPBACK', 'cap') },
+  'gorra clasica': { label: 'CACHUCHA CLASICA', img: makeArt('#3f3a36', '#f59e0b', 'CACHUCHA CLASICA', 'cap') },
+  'cachucha clasica': { label: 'CACHUCHA CLASICA', img: makeArt('#3f3a36', '#f59e0b', 'CACHUCHA CLASICA', 'cap') },
+  'dad hat': { label: 'DAD HAT', img: makeArt('#164e63', '#67e8f9', 'DAD HAT', 'cap') },
+  'deportiva': { label: 'DEPORTIVA', img: makeArt('#14532d', '#4ade80', 'DEPORTIVA', 'cap') },
   'camionera': { label: 'CAMIONERA', img: makeArt('#172554', '#60a5fa', 'CAMIONERA', 'cap') },
+  'trucker': { label: 'CAMIONERA', img: makeArt('#172554', '#60a5fa', 'CAMIONERA', 'cap') },
   'gorro tejido': { label: 'GORRO TEJIDO', img: makeArt('#1f2937', '#34d399', 'GORRO TEJIDO', 'beanie') },
   'sombrero pescador': { label: 'PESCADOR', img: makeArt('#2e1065', '#c084fc', 'PESCADOR', 'bucket') },
+  'bucket hat': { label: 'BUCKET HAT', img: makeArt('#2e1065', '#c084fc', 'BUCKET HAT', 'bucket') },
   'gorra cerrada': { label: 'CERRADA', img: makeArt('#4c0519', '#fb7185', 'CERRADA', 'cap') },
 };
 
 const getCatMedia = (name = '') => {
-  const key = name.trim().toLowerCase();
-  if (CATALOG_MEDIA[key]) return CATALOG_MEDIA[key];
+  const key = name.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (key.includes('pescador') || key.includes('bucket')) return CATALOG_MEDIA['bucket hat'];
+  if (key.includes('camionera') || key.includes('trucker')) return CATALOG_MEDIA['trucker'];
+  if (key.includes('deportiva') || key.includes('sport')) return CATALOG_MEDIA['deportiva'];
+  if (key.includes('dad hat') || key.includes('dad')) return CATALOG_MEDIA['dad hat'];
+  if (key.includes('cachucha') || key.includes('clasica')) return CATALOG_MEDIA['cachucha clasica'];
   if (key.includes('tejido') || key.includes('gorro')) return CATALOG_MEDIA['gorro tejido'];
-  if (key.includes('pescador') || key.includes('bucket')) return CATALOG_MEDIA['sombrero pescador'];
-  if (key.includes('camionera') || key.includes('trucker')) return CATALOG_MEDIA['camionera'];
-  if (key.includes('clÃ¡sica') || key.includes('clasica') || key.includes('dad')) return CATALOG_MEDIA['gorra clÃ¡sica'];
   if (key.includes('cerrada') || key.includes('fitted')) return CATALOG_MEDIA['gorra cerrada'];
+  if (key.includes('snapback')) return CATALOG_MEDIA['snapback'];
   return CATALOG_MEDIA['gorra plana'];
 };
-
 const getCapImage = (cap) => {
   if (cap?.image_url && cap.image_url.trim()) return cap.image_url.trim();
   return getCatMedia(`${cap?.category_name || ''} ${cap?.name || ''}`).img;
@@ -503,6 +510,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
