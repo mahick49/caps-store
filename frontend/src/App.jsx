@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
@@ -30,8 +30,8 @@ const makeArt = (bg, accent, label, kind = 'cap') => {
 };
 
 const CATALOG_MEDIA = {
-  'gorra plana': { label: 'GORRA PLANA', img: makeArt('#1e293b', '#38bdf8', 'GORRA PLANA', 'cap') },
-  'gorra clásica': { label: 'GORRA CLÁSICA', img: makeArt('#3f3a36', '#f59e0b', 'GORRA CLÁSICA', 'cap') },
+  'gorra plana': { label: 'GORRA PLANA', img: makeArt('#292723', '#d6c2a1', 'GORRA PLANA', 'cap') },
+  'gorra clÃ¡sica': { label: 'GORRA CLÃSICA', img: makeArt('#3f3a36', '#f59e0b', 'GORRA CLÃSICA', 'cap') },
   'camionera': { label: 'CAMIONERA', img: makeArt('#172554', '#60a5fa', 'CAMIONERA', 'cap') },
   'gorro tejido': { label: 'GORRO TEJIDO', img: makeArt('#1f2937', '#34d399', 'GORRO TEJIDO', 'beanie') },
   'sombrero pescador': { label: 'PESCADOR', img: makeArt('#2e1065', '#c084fc', 'PESCADOR', 'bucket') },
@@ -44,7 +44,7 @@ const getCatMedia = (name = '') => {
   if (key.includes('tejido') || key.includes('gorro')) return CATALOG_MEDIA['gorro tejido'];
   if (key.includes('pescador') || key.includes('bucket')) return CATALOG_MEDIA['sombrero pescador'];
   if (key.includes('camionera') || key.includes('trucker')) return CATALOG_MEDIA['camionera'];
-  if (key.includes('clásica') || key.includes('clasica') || key.includes('dad')) return CATALOG_MEDIA['gorra clásica'];
+  if (key.includes('clÃ¡sica') || key.includes('clasica') || key.includes('dad')) return CATALOG_MEDIA['gorra clÃ¡sica'];
   if (key.includes('cerrada') || key.includes('fitted')) return CATALOG_MEDIA['gorra cerrada'];
   return CATALOG_MEDIA['gorra plana'];
 };
@@ -102,7 +102,7 @@ export default function App() {
       setCaps(await capsRes.json());
       setError('');
     } catch {
-      setError('No conecta con http://localhost:4000. Verifica que el backend esté encendido.');
+      setError('No conecta con http://localhost:4000. Verifica que el backend estÃ© encendido.');
     } finally {
       setLoading(false);
     }
@@ -154,7 +154,7 @@ export default function App() {
     });
     const data = await res.json();
     if (!res.ok) return setError(data.error || 'Error al guardar la referencia');
-    notify(form.id ? 'Referencia actualizada en SQLite' : 'Nueva referencia agregada al catálogo');
+    notify(form.id ? 'Referencia actualizada en SQLite' : 'Nueva referencia agregada al catÃ¡logo');
     setForm(emptyForm);
     await loadData();
     setView('catalog');
@@ -192,21 +192,21 @@ export default function App() {
   const navBtn = (active) => ({
     padding: '10px 16px',
     borderRadius: 10,
-    border: active ? '1px solid #38bdf8' : '1px solid #334155',
-    background: active ? '#0284c7' : '#1e293b',
+    border: active ? '1px solid #d6c2a1' : '1px solid #49443b',
+    background: active ? '#806b4c' : '#292723',
     color: '#f8fafc',
     fontWeight: 600,
     cursor: 'pointer',
   });
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0b1120', color: '#f1f5f9', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-      <header style={{ borderBottom: '1px solid #1e293b', background: '#0f172a', position: 'sticky', top: 0, zIndex: 10 }}>
+    <div style={{ minHeight: '100vh', background: '#10100f', color: '#f1f5f9', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <header style={{ borderBottom: '1px solid #292723', background: '#1b1a18', position: 'sticky', top: 0, zIndex: 10 }}>
         <div style={{ maxWidth: 1180, margin: '0 auto', padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
-          <h1 style={{ margin: 0, fontSize: 24, letterSpacing: 0.4 }}>Gorras Cap Sotre</h1>
+          <h1 style={{ margin: 0, fontSize: 24, letterSpacing: 0.4 }}>CAPS STORE</h1>
           <nav style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button style={navBtn(view === 'dashboard')} onClick={() => setView('dashboard')}>Inicio</button>
-            <button style={navBtn(view === 'catalog')} onClick={() => setView('catalog')}>Catálogo</button>
+            <button style={navBtn(view === 'catalog')} onClick={() => setView('catalog')}>CatÃ¡logo</button>
             <button style={navBtn(view === 'form')} onClick={() => { setForm(emptyForm); setView('form'); }}>+ Nueva Gorra</button>
           </nav>
         </div>
@@ -226,31 +226,31 @@ export default function App() {
 
         {view === 'dashboard' && (
           <>
-            <section style={{ borderRadius: 22, padding: 30, marginBottom: 28, background: 'linear-gradient(125deg, #111827 0%, #0f172a 55%, #0369a1 190%)', border: '1px solid #334155', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 24 }}>
+            <section style={{ borderRadius: 22, padding: 30, marginBottom: 28, background: 'linear-gradient(125deg, #111827 0%, #1b1a18 55%, #5b4932 190%)', border: '1px solid #49443b', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 24 }}>
               <div style={{ maxWidth: 590 }}>
-                <span style={{ display: 'inline-block', padding: '5px 12px', borderRadius: 999, background: 'rgba(56,189,248,0.14)', color: '#7dd3fc', fontSize: 12, fontWeight: 700, marginBottom: 12 }}>
+                <span style={{ display: 'inline-block', padding: '5px 12px', borderRadius: 999, background: 'rgba(214,194,161,0.14)', color: '#e8d9bd', fontSize: 12, fontWeight: 700, marginBottom: 12 }}>
                   VITRINA URBANA · COP
                 </span>
                 <h2 style={{ margin: '0 0 10px', fontSize: 32, lineHeight: 1.15 }}>Gorras, camioneras, pescadores y gorros tejidos</h2>
-                <p style={{ margin: '0 0 20px', color: '#cbd5e1', lineHeight: 1.6 }}>
-                  Explora los catálogos visuales con precios en pesos colombianos, filtra por silueta y gestiona el inventario con persistencia en SQLite.
+                <p style={{ margin: '0 0 20px', color: '#ded8cc', lineHeight: 1.6 }}>
+                  Explora los catÃ¡logos visuales con precios en pesos colombianos, filtra por silueta y gestiona el inventario con persistencia en SQLite.
                 </p>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <button style={navBtn(true)} onClick={() => { setFilterCat(''); setView('catalog'); }}>Ver todo el catálogo</button>
+                  <button style={navBtn(true)} onClick={() => { setFilterCat(''); setView('catalog'); }}>Ver todo el catÃ¡logo</button>
                   <button style={navBtn(false)} onClick={() => { setForm(emptyForm); setView('form'); }}>+ Agregar referencia</button>
                 </div>
               </div>
-              <img src={CATALOG_MEDIA['gorra plana'].img} alt="Vitrina Gorras Cap Sotre" style={{ width: 320, borderRadius: 18, border: '1px solid #475569' }} />
+              <img src={CATALOG_MEDIA['gorra plana'].img} alt="Vitrina CAPS STORE" style={{ width: 320, borderRadius: 18, border: '1px solid #625747' }} />
             </section>
 
             <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 32 }}>
               {[
                 { label: 'Referencias', value: caps.length },
                 { label: 'Unidades en stock', value: totalStock },
-                { label: 'Catálogos', value: categories.length },
+                { label: 'CatÃ¡logos', value: categories.length },
               ].map((stat) => (
-                <div key={stat.label} style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 16, padding: 20 }}>
-                  <div style={{ color: '#94a3b8', fontSize: 13 }}>{stat.label}</div>
+                <div key={stat.label} style={{ background: '#1b1a18', border: '1px solid #292723', borderRadius: 16, padding: 20 }}>
+                  <div style={{ color: '#b8b0a2', fontSize: 13 }}>{stat.label}</div>
                   <div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, color: '#f8fafc' }}>{stat.value}</div>
                 </div>
               ))}
@@ -258,12 +258,12 @@ export default function App() {
 
             <section>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
-                <h3 style={{ margin: 0, fontSize: 21 }}>Explorar por catálogo</h3>
+                <h3 style={{ margin: 0, fontSize: 21 }}>Explorar por catÃ¡logo</h3>
                 <button
-                  style={{ background: 'none', border: 'none', color: '#38bdf8', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', color: '#d6c2a1', fontWeight: 600, cursor: 'pointer' }}
                   onClick={() => { setFilterCat(''); setView('catalog'); }}
                 >
-                  Ver todos →
+                  Ver todos â†’
                 </button>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16 }}>
@@ -277,8 +277,8 @@ export default function App() {
                         textAlign: 'left',
                         padding: 0,
                         borderRadius: 18,
-                        border: '1px solid #1e293b',
-                        background: '#0f172a',
+                        border: '1px solid #292723',
+                        background: '#1b1a18',
                         color: '#f8fafc',
                         overflow: 'hidden',
                         cursor: 'pointer',
@@ -287,7 +287,7 @@ export default function App() {
                       <img src={media.img} alt={cat.name} style={{ width: '100%', height: 140, objectFit: 'cover', display: 'block' }} />
                       <div style={{ padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span style={{ fontWeight: 700, fontSize: 16 }}>{cat.name}</span>
-                        <span style={{ fontSize: 12, color: '#94a3b8' }}>{countByCat[cat.id] || 0} ref.</span>
+                        <span style={{ fontSize: 12, color: '#b8b0a2' }}>{countByCat[cat.id] || 0} ref.</span>
                       </div>
                     </button>
                   );
@@ -313,34 +313,34 @@ export default function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar por nombre, marca o color..."
-                style={{ flex: '1 1 260px', padding: '11px 14px', borderRadius: 10, border: '1px solid #334155', background: '#0f172a', color: '#f8fafc' }}
+                style={{ flex: '1 1 260px', padding: '11px 14px', borderRadius: 10, border: '1px solid #49443b', background: '#1b1a18', color: '#f8fafc' }}
               />
               <select
                 value={filterCat}
                 onChange={(e) => setFilterCat(e.target.value)}
-                style={{ padding: '11px 14px', borderRadius: 10, border: '1px solid #334155', background: '#0f172a', color: '#f8fafc' }}
+                style={{ padding: '11px 14px', borderRadius: 10, border: '1px solid #49443b', background: '#1b1a18', color: '#f8fafc' }}
               >
-                <option value="">Todos los catálogos</option>
+                <option value="">Todos los catÃ¡logos</option>
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
 
             {loading ? (
-              <p style={{ color: '#94a3b8' }}>Cargando catálogos...</p>
+              <p style={{ color: '#b8b0a2' }}>Cargando catÃ¡logos...</p>
             ) : (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(275px, 1fr))', gap: 20 }}>
                 {filteredCaps.map((cap) => (
-                  <article key={cap.id} style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 18, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  <article key={cap.id} style={{ background: '#1b1a18', border: '1px solid #292723', borderRadius: 18, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                     <img src={getCapImage(cap)} alt={cap.name} style={{ width: '100%', height: 190, objectFit: 'cover', cursor: 'pointer' }} onClick={() => { setSelected(cap); setView('detail'); }} />
                     <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: '#38bdf8', fontWeight: 700 }}>
-                        <span>{cap.category_name || 'Catálogo'} · {cap.brand}</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12, color: '#d6c2a1', fontWeight: 700 }}>
+                        <span>{cap.category_name || 'CatÃ¡logo'} Â· {cap.brand}</span>
                         <span style={{ color: cap.stock > 0 ? '#34d399' : '#f87171' }}>
                           {cap.stock > 0 ? `${cap.stock} disp.` : 'Agotada'}
                         </span>
                       </div>
                       <h3 style={{ margin: 0, fontSize: 18 }}>{cap.name}</h3>
-                      <p style={{ margin: 0, color: '#94a3b8', fontSize: 13.5, flex: 1 }}>{cap.description || `Color ${cap.color}`}</p>
+                      <p style={{ margin: 0, color: '#b8b0a2', fontSize: 13.5, flex: 1 }}>{cap.description || `Color ${cap.color}`}</p>
                       <div style={{ fontSize: 22, fontWeight: 800, color: '#f8fafc', marginTop: 4 }}>{formatCOP(cap.price)}</div>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
                         <button style={navBtn(true)} onClick={() => { setSelected(cap); setView('detail'); }}>Ver detalle</button>
@@ -356,43 +356,43 @@ export default function App() {
         )}
 
         {view === 'form' && (
-          <section style={{ maxWidth: 560, background: '#0f172a', border: '1px solid #1e293b', borderRadius: 18, padding: 24 }}>
-            <button style={{ ...navBtn(false), marginBottom: 14 }} onClick={() => setView('catalog')}>← Volver al catálogo</button>
+          <section style={{ maxWidth: 560, background: '#1b1a18', border: '1px solid #292723', borderRadius: 18, padding: 24 }}>
+            <button style={{ ...navBtn(false), marginBottom: 14 }} onClick={() => setView('catalog')}>â† Volver al catÃ¡logo</button>
             <h2 style={{ margin: '0 0 16px' }}>{form.id ? 'Editar Referencia' : 'Registrar Nueva Referencia'}</h2>
             <form onSubmit={submitForm} style={{ display: 'grid', gap: 12 }}>
-              <select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }}>
+              <select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }}>
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
-              <input required placeholder="Nombre (ej. Gorra Tejido Acanalado)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
-              <input required placeholder="Marca (ej. New Era, Carhartt)" value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
-              <input required type="number" min="0" placeholder="Precio en COP (ej. 145000)" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
-              <input required type="number" min="0" placeholder="Stock inicial" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
-              <input required placeholder="Color" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
+              <input required placeholder="Nombre (ej. Gorra Tejido Acanalado)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
+              <input required placeholder="Marca (ej. New Era, Carhartt)" value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
+              <input required type="number" min="0" placeholder="Precio en COP (ej. 145000)" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
+              <input required type="number" min="0" placeholder="Stock inicial" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
+              <input required placeholder="Color" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
               <select
                 value={form.image_url}
                 onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-                style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }}
+                style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }}
               >
                 {Object.values(CATALOG_MEDIA).map((m) => (
                   <option key={m.label} value={m.img}>Estilo visual: {m.label}</option>
                 ))}
               </select>
-              <textarea rows={3} placeholder="Descripción" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#f8fafc', border: '1px solid #334155' }} />
+              <textarea rows={3} placeholder="DescripciÃ³n" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} style={{ padding: 10, borderRadius: 10, background: '#292723', color: '#f8fafc', border: '1px solid #49443b' }} />
               <button type="submit" style={navBtn(true)}>{form.id ? 'Guardar cambios' : 'Crear referencia'}</button>
             </form>
           </section>
         )}
 
         {view === 'detail' && selected && (
-          <section style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 20, padding: 24, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, alignItems: 'center' }}>
+          <section style={{ background: '#1b1a18', border: '1px solid #292723', borderRadius: 20, padding: 24, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24, alignItems: 'center' }}>
             <img src={getCapImage(selected)} alt={selected.name} style={{ width: '100%', borderRadius: 16 }} />
             <div>
-              <button style={{ ...navBtn(false), marginBottom: 14 }} onClick={() => setView('catalog')}>← Volver al catálogo</button>
-              <div style={{ color: '#38bdf8', fontWeight: 700, fontSize: 13 }}>{selected.category_name || 'Catálogo'} · {selected.brand} · Color {selected.color}</div>
+              <button style={{ ...navBtn(false), marginBottom: 14 }} onClick={() => setView('catalog')}>â† Volver al catÃ¡logo</button>
+              <div style={{ color: '#d6c2a1', fontWeight: 700, fontSize: 13 }}>{selected.category_name || 'CatÃ¡logo'} Â· {selected.brand} Â· Color {selected.color}</div>
               <h2 style={{ margin: '6px 0 10px', fontSize: 28 }}>{selected.name}</h2>
               <div style={{ fontSize: 28, fontWeight: 800, color: '#34d399', marginBottom: 12 }}>{formatCOP(selected.price)}</div>
-              <p style={{ color: '#cbd5e1', lineHeight: 1.6 }}>{selected.description}</p>
-              <p style={{ color: '#94a3b8' }}>Stock disponible: <strong>{selected.stock}</strong> unidades</p>
+              <p style={{ color: '#ded8cc', lineHeight: 1.6 }}>{selected.description}</p>
+              <p style={{ color: '#b8b0a2' }}>Stock disponible: <strong>{selected.stock}</strong> unidades</p>
               <button style={navBtn(true)} disabled={selected.stock <= 0} onClick={() => buyOne(selected)}>
                 {selected.stock > 0 ? 'Simular compra (-1 stock)' : 'Sin stock'}
               </button>
@@ -403,3 +403,4 @@ export default function App() {
     </div>
   );
 }
+
